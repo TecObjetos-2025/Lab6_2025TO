@@ -8,7 +8,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this); // Cargar la UI diseñada
 
     // Conectar señal clicked() de addTaskButton
-    // al slor 'addTask()' de 'this'
+    // al slot 'addTask()' de 'this'
     connect(ui->addTaskButton, &QPushButton::clicked,
             this, &MainWindow::addTask);
 }
@@ -21,6 +21,29 @@ MainWindow::~MainWindow()
 // Implementacion de Slot personalizado
 void MainWindow::addTask()
 {
-    qDebug() << "Slot corresponde al clic en el boton ...";
-    ui->statusLabel->setText("¡Hiciste clic en el botón!");
+    // Pasar mainWindow como Padre
+    Task *newTask = new Task(this);
+
+    // Conectar senial de nueva taera a Slot de MainWindow
+    connect(newTask, &Task::taskChanged,
+            this, &MainWindow::onTaskUpdated);
+
+    // Insertar antes del espaciador
+    ui->tasksLayout->insertWidget(ui->tasksLayout->count() - 2, newTask);
+
 };
+
+// NUEVO SLOT
+// Cada ves que cada tarea cambia, emite 'taskChanged'
+void MainWindow::onTaskUpdated(const QString &taskName, bool completed)
+{
+    // 'sender()' Cual fue el objeto que envio la senial
+    Task *task = qobject_cast<Task *>(sender());
+    if (!task)
+        return; // No debería pasar
+
+    // Cual es el evento recibido
+    qDebug() << "EVENTO RECIBIDO (desde MainWindow):";
+    qDebug() << "   Nombre Tarea:" << taskName;
+    qDebug() << "   Completada:" << completed;
+}

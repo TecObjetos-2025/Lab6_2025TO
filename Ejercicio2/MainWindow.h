@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "Task.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui
@@ -20,6 +21,9 @@ public:
 
 private slots:
     void addTask();
+
+    // Nuevo para agregar tareas
+    void onTaskUpdated(const QString &taskName, bool completed);
 
 private:
     Ui::MainWindow *ui;

@@ -33,7 +33,7 @@ void Task::onNameEdited()
 void Task::onStatusToggled(bool checked)
 {
     // Obtener estado actual
-    QString currentName = ui->taskNameEdit()->text();
+    QString currentName = ui->taskNameEdit->text();
 
     // Emitir senial
     emit taskChanged(currentName, checked);
