@@ -28,6 +28,34 @@ void MainWindow::onColorSeleccionado(QListWidgetItem *item)
     // Obtener el item
     QString colorSeleccionado = item->text();
 
+    QString colorCSS;
+    if (colorSeleccionado == "Rojo")
+    {
+        colorCSS = "red";
+    }
+    else if (colorSeleccionado == "Verde")
+    {
+        colorCSS = "green";
+    }
+    else if (colorSeleccionado == "Azul")
+    {
+        colorCSS = "blue";
+    }
+    else if (colorSeleccionado == "Amarillo")
+    {
+        colorCSS = "yellow";
+    }
+    else
+    {
+        colorCSS = "white"; // Un color por defecto si no coincide
+    }
+
+    // Hoja de Estilo Qt (QSS)
+    // Formateando cadena al estilo Qt
+    QString estilo = QString("background-color: %1;").arg(colorCSS);
+
+    ui->colorDisplayFrame->setStyleSheet(estilo);
+
     // Mostrar cambio en el label
     ui->etiquetaDeColor->setText(colorSeleccionado);
 }
